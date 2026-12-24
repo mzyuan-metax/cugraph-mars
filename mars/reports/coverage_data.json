@@ -1,0 +1,700 @@
+{
+  "baseline": {
+    "upstream": "rapidsai/cugraph 26.12.00 (tag v26.12.00)",
+    "mars_version_id": "cugraph26.12.00-hpcc3.10.2.6",
+    "sdk": "HTHPCC SDK 3.10.2.6"
+  },
+  "summary": {
+    "algorithms": {
+      "route_a_total": 60,
+      "go": 6,
+      "go_rate_pct": 10.0,
+      "compiled_unverified": 5,
+      "unsupported": 41,
+      "dead_end": 6,
+      "out_of_scope": 1,
+      "excluded": 1
+    },
+    "api": {
+      "delivered_total": 18,
+      "delivered_rate_pct": 100.0,
+      "upstream_pyx_modules_total": 66,
+      "upstream_pyx_delivered": 8,
+      "upstream_pyx_rate_pct": 12.1,
+      "upstream_cugraph_top_functions_total": 136,
+      "upstream_cugraph_top_delivered": 6,
+      "upstream_cugraph_top_rate_pct": 4.4
+    },
+    "generation_wall_tus": {
+      "blocked": 87,
+      "total_subset": 191,
+      "compiled": 104
+    }
+  },
+  "entries": [
+    {
+      "name": "pagerank",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "hits",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "katz_centrality",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "bfs",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "topological_sort",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "上游无 pyx 绑定；本仓新增绑定",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "maximal_independent_set",
+      "layer": "algorithm",
+      "status": "go",
+      "reason": "上游无 pyx 绑定；本仓新增绑定",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "personalized_pagerank",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "personalization+sort 路径未运行时验证（lazy binding 风险面）",
+      "alternative": "初版以 pagerank 基础面替代",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "betweenness_centrality",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "hcThrust tuple 代际墙 + transform_reduce_v void-return 上下文依赖 bug",
+      "alternative": "networkx.betweenness_centrality（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "eigenvector_centrality",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "tuple 代际墙 + transform_reduce_v void-return bug",
+      "alternative": "networkx.eigenvector_centrality（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "ms_bfs",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "tuple 赋值族墙（C5 捕获修复保留但后续撞赋值墙）",
+      "alternative": "networkx.multi_source_dijkstra / scipy.csgraph（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "sssp",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "tuple 赋值族墙",
+      "alternative": "networkx.single_source_shortest_path_length / scipy.csgraph（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "weakly_connected_components",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "tuple 代际墙（TU 被挡）",
+      "alternative": "networkx.weakly_connected_components（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "strongly_connected_components",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "strongly_connected_components 未定义（zip 消费链）",
+      "alternative": "networkx.strongly_connected_components（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "connected_components",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "wcc 族（无向变体）",
+      "alternative": "scipy.sparse.csgraph.connected_components（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "core_number",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "core_number 未定义（zip 消费链）",
+      "alternative": "networkx.core_number（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "k_core",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "依赖 core_number（运行时 NO-GO；TU 编译通过）",
+      "alternative": "networkx.k_core（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "ecg",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "core_number 族墙",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "k_truss",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "truss 机器（依赖 core_number 族）",
+      "alternative": "networkx.k_truss（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "triangle_count",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "zip/交集消费链墙",
+      "alternative": "networkx.triangles（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "louvain",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "tuple 赋值族（compute_modularity/graph_contraction/compute_cluster_keys_and_values 未定义）+ 加权 gate",
+      "alternative": "networkx.greedy_modularity_communities（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "leiden",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "iterator_traits<cuda::std::tuple> 墙（refine_clustering）+ compute_modularity 未定义",
+      "alternative": "networkx.greedy_modularity_communities（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "induced_subgraph",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "extract_induced_subgraphs 未定义",
+      "alternative": "cupy/networkx 子图提取（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "egonet",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "extract_induced_subgraphs 未定义",
+      "alternative": "cupy/networkx ego 提取（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "simple_cycles",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "zip 消费链墙",
+      "alternative": "networkx.simple_cycles（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "jaccard_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "all_pairs_similarity/similarity 未定义（symbol lookup error 实证）",
+      "alternative": "networkx.jaccard_coefficients（CPU，小图）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "cosine_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "similarity 同族未定义",
+      "alternative": "networkx.cosine_similarity（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "overlap_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "similarity 同族未定义",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "sorensen_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "similarity 同族未定义",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "all_pairs_jaccard_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "all_pairs_similarity 同族",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "all_pairs_cosine_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "all_pairs_similarity 同族",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "all_pairs_overlap_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "all_pairs_similarity 同族",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "all_pairs_sorensen_coefficients",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "all_pairs_similarity 同族",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "minimum_spanning_tree",
+      "layer": "algorithm",
+      "status": "compiled_unverified",
+      "reason": "TU 编译通过；运行时未验证；未绑定",
+      "alternative": "后续里程碑候选",
+      "fix_candidate": ""
+    },
+    {
+      "name": "uniform_random_walks",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle/zip 消费链墙",
+      "alternative": "networkx.random_walk（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "biased_random_walks",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle/zip 消费链墙",
+      "alternative": "networkx.random_walk（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "node2vec_random_walks",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle/zip 消费链墙",
+      "alternative": "host 侧 node2vec（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "homogeneous_uniform_neighbor_sample",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle_int_* 未定义",
+      "alternative": "cupy 原语自研",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "homogeneous_biased_neighbor_sample",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle_int_* 未定义",
+      "alternative": "cupy 原语自研",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "heterogeneous_uniform_neighbor_sample",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle_int_* 未定义",
+      "alternative": "cupy 原语自研",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "heterogeneous_biased_neighbor_sample",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "shuffle_int_* 未定义",
+      "alternative": "cupy 原语自研",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "temporal_neighbor_sampling",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "neighbor_sample 被挡",
+      "alternative": "cupy 原语自研",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "negative_sampling",
+      "layer": "algorithm",
+      "status": "compiled_unverified",
+      "reason": "TU 编译通过；运行时未验证",
+      "alternative": "后续里程碑候选",
+      "fix_candidate": ""
+    },
+    {
+      "name": "generate_rmat_edgelist",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "rmat 主生成器被墙（generator_tools 编译通过）",
+      "alternative": "networkx.random_degree_sequence_graph 等（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "generate_rmat_edgelists",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "rmat 主生成器被墙",
+      "alternative": "networkx（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "erdos_renyi_generator",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "主生成器被墙",
+      "alternative": "networkx.gnm_random_graph / erdos_renyi_graph（CPU）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "force_atlas2",
+      "layer": "algorithm",
+      "status": "compiled_unverified",
+      "reason": "TU 编译通过；hc_math_func_host_*（4 符号）缺口（libhpcc_mathlib_host.so 存在未入 NEEDED 闭包）；运行时未验证",
+      "alternative": "链接补 -lhpcc_mathlib_host 或 LD_PRELOAD 后可验证",
+      "fix_candidate": ""
+    },
+    {
+      "name": "hungarian",
+      "layer": "algorithm",
+      "status": "compiled_unverified",
+      "reason": "TU 编译通过；运行时未验证",
+      "alternative": "scipy.optimize.linear_sum_assignment（CPU）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "coo_to_csr",
+      "layer": "algorithm",
+      "status": "compiled_unverified",
+      "reason": "TU 编译通过；运行时未验证",
+      "alternative": "cupy 原语转换（本仓 from_edgelist 即此路线）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "create_graph_from_edgelist",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "zip 消费链墙",
+      "alternative": "cugraph.from_edgelist（纯 cupy 转换，已交付）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "symmetrize_edgelist",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "zip 消费链墙",
+      "alternative": "cupy concatenate + 去重（预处理）",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "shuffle_int_family",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "zip 消费链墙",
+      "alternative": "cupy permutation",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "renumber_relabel_machinery",
+      "layer": "algorithm",
+      "status": "unsupported",
+      "reason": "renumber 机器被墙",
+      "alternative": "稠密顶点输入（0..N-1）+ renumber=False",
+      "fix_candidate": "A/B/C"
+    },
+    {
+      "name": "spectral_clustering",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "26.12 委派 cuvs::cluster::spectral（唯一 cuvs 消费点；构建期剔除）",
+      "alternative": "sklearn.cluster.SpectralClustering（CPU）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "hnsw",
+      "layer": "algorithm",
+      "status": "out_of_scope",
+      "reason": "已移出 cuGraph 归 cuvs",
+      "alternative": "cuvs 另行定界",
+      "fix_candidate": ""
+    },
+    {
+      "name": "dask_distributed",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "D2：运行时语义约束 + ucxx 死路 + dask-cudf 前置",
+      "alternative": "单 GPU（64GB HBM 承载大图）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "multi_gpu_mg",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "D3：设备侧跨 GPU 信令不可行；HCCL 主机侧重写≈新做且无业务假设",
+      "alternative": "单 GPU",
+      "fix_candidate": ""
+    },
+    {
+      "name": "ucxx",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "D1：SDK UCX 1.20.1 --with-cuda=no（真机实证）；ucxx 要求 UCX CUDA transport",
+      "alternative": "死路（除非厂商重编 UCX-GPU）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cudf_entry",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "D5：cudf.DataFrame 载体（cudf-mars 未启动）",
+      "alternative": "cupy 通道（本仓交付面）；W2 后复评",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cuda_bindings_direct",
+      "layer": "algorithm",
+      "status": "dead_end",
+      "reason": "D4：NVIDIA 官方 wheel 无 hc 对应（cugraph 内面小：1 文件）",
+      "alternative": "rmm-mars 绑定替身层解决",
+      "fix_candidate": ""
+    },
+    {
+      "name": "libcugraph_etl",
+      "layer": "algorithm",
+      "status": "excluded",
+      "reason": "cudf 依赖（get_cudf.cmake）",
+      "alternative": "剔除",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.ResourceHandle",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.SGGraph",
+      "layer": "api",
+      "status": "go",
+      "reason": "CSR/CSC 直入；COO/renumber/symmetrize/drop_* 不支持",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.GraphProperties",
+      "layer": "api",
+      "status": "go",
+      "reason": "is_multigraph=True 不支持",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.exceptions.FailedToConvergeError",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.pagerank",
+      "layer": "api",
+      "status": "go",
+      "reason": "personalization/initial_guess/precomputed 参数不支持",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.hits",
+      "layer": "api",
+      "status": "go",
+      "reason": "initial_hubs_guess 参数不支持",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.katz_centrality",
+      "layer": "api",
+      "status": "go",
+      "reason": "betas 参数不支持；加权签名接受未验证",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.bfs",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.topological_sort",
+      "layer": "api",
+      "status": "go",
+      "reason": "上游无此绑定；本仓新增",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.maximal_independent_set",
+      "layer": "api",
+      "status": "go",
+      "reason": "上游无此绑定；本仓新增",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.Graph",
+      "layer": "api",
+      "status": "go",
+      "reason": "cupy 边elist 载体（cudf 载体 D5 不支持）",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.from_edgelist",
+      "layer": "api",
+      "status": "go",
+      "reason": "纯 cupy 原语转换（lexsort/searchsorted）",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.pagerank",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.hits",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.katz_centrality",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.bfs",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.topological_sort",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.maximal_independent_set",
+      "layer": "api",
+      "status": "go",
+      "reason": "",
+      "alternative": "",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.MGGraph",
+      "layer": "api",
+      "status": "dead_end",
+      "reason": "D3 多卡死路",
+      "alternative": "单 GPU",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph.comms（NCCL comms）",
+      "layer": "api",
+      "status": "dead_end",
+      "reason": "D3 多卡死路",
+      "alternative": "单 GPU",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.dask.*（42 文件分布式镜像）",
+      "layer": "api",
+      "status": "dead_end",
+      "reason": "D2 分布式死路",
+      "alternative": "单 GPU",
+      "fix_candidate": ""
+    },
+    {
+      "name": "cugraph.read_edgelist（cudf 载体）",
+      "layer": "api",
+      "status": "dead_end",
+      "reason": "D5 cudf 未启动",
+      "alternative": "cugraph.from_edgelist（cupy 通道）",
+      "fix_candidate": ""
+    },
+    {
+      "name": "pylibcugraph 其余 58 .pyx（社区发现/链接预测/组件/采样/生成器/结构等）",
+      "layer": "api",
+      "status": "unsupported",
+      "reason": "代际墙/未验证面（逐项见 algorithm 条目）",
+      "alternative": "见 algorithm 条目替代路径",
+      "fix_candidate": "A/B/C"
+    }
+  ]
+}
